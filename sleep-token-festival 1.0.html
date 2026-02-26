@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vessel Fest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-deep:  #0d2118;
+      --green-mid:   #122b1e;
+      --green-light: #1a3d2b;
+      --gold:        #c9a84c;
+      --gold-light:  #e2c97e;
+      --gold-dim:    #7a6030;
+      --text:        #d4bc7a;
+      --text-dim:    #8a7a52;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 24px 60px;
+      background-color: var(--green-deep);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, #1e4a30 0%, transparent 70%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 40px,
+          rgba(201,168,76,0.03) 40px,
+          rgba(201,168,76,0.03) 41px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 40px,
+          rgba(201,168,76,0.03) 40px,
+          rgba(201,168,76,0.03) 41px
+        );
+      color: var(--text);
+      border-left: 1px solid rgba(201,168,76,0.15);
+      border-right: 1px solid rgba(201,168,76,0.15);
+      position: relative;
+    }
+
+    /* Ornamental corner borders */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      width: 60px; height: 60px;
+      border-color: var(--gold-dim);
+      border-style: solid;
+      pointer-events: none;
+    }
+    body::before { top: 20px; left: calc(50% - 320px + 12px); border-width: 2px 0 0 2px; }
+    body::after  { bottom: 20px; right: calc(50% - 320px + 12px); border-width: 0 2px 2px 0; }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+      text-shadow: 0 0 30px rgba(201,168,76,0.4), 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-top: 8px;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold-dim);
+      padding-bottom: 8px;
+      margin: 36px 0 18px;
+      position: relative;
+    }
+
+    h2::before {
+      content: '✦';
+      margin-right: 10px;
+      font-size: 0.6rem;
+      opacity: 0.7;
+    }
+
+    p { color: var(--text-dim); margin-bottom: 16px; font-style: italic; font-size: 1rem; }
+
+    img, video, audio { width: 100%; display: block; margin-bottom: 14px; border-radius: 2px; }
+    img {
+      height: 220px;
+      object-fit: cover;
+      border: 1px solid var(--gold-dim);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.6), inset 0 0 30px rgba(201,168,76,0.05);
+    }
+
+    audio { accent-color: var(--gold); }
+    audio::-webkit-media-controls-panel { background: var(--green-mid); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      text-align: left;
+      color: var(--gold-dim);
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      font-weight: 400;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+    td {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      color: var(--text);
+    }
+    tr:hover td { color: var(--gold-light); background: rgba(201,168,76,0.04); }
+
+    .destaque td {
+      color: var(--gold-light);
+      font-weight: 500;
+      text-shadow: 0 0 12px rgba(201,168,76,0.5);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: var(--gold-dim);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.08em;
+    }
+
+    input[type="text"], input[type="email"], input[type="tel"] {
+      width: 100%; padding: 9px 12px; margin-bottom: 16px;
+      background: var(--green-mid);
+      border: 1px solid var(--gold-dim);
+      color: var(--text);
+      border-radius: 2px;
+      font-size: 0.95rem;
+      font-family: 'EB Garamond', serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201,168,76,0.15);
+    }
+
+    .radio-group label {
+      display: inline-block;
+      margin-right: 18px;
+      font-family: 'EB Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      color: var(--text);
+    }
+    input[type="radio"], input[type="checkbox"] { accent-color: var(--gold); }
+
+    button {
+      margin-top: 20px;
+      padding: 11px 32px;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      background: rgba(201,168,76,0.12);
+      box-shadow: 0 0 16px rgba(201,168,76,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Vessel Fest</h1>
+  <p>01 De Novembro · São Paulo · Anhembi</p>
+
+  <h2>Mídia</h2>
+  <img src="sleep-token-vessel-2025.jpg" alt="Sleep Token - Vessel">
+  <iframe
+    src="https://youtube.com/clip/UgkxSgddk6s0jVu4cLaqnCPaSzKTpvLQRDEF?si=wdN1AAUBPKgUDCpq"
+    allow="autoplay; encrypted-media"
+    allowfullscreen
+    style="width:100%; height:340px; border:none; border-radius:4px; margin-bottom:12px; display:block;"
+  ></iframe>
+  <iframe
+    allow="encrypted-media"
+    allowfullscreen
+    style="width:100%; height:340px; border:none; border-radius:2px; margin-bottom:14px; display:block; border: 1px solid #7a6030;"
+  ></iframe>
+  <audio controls loop>
+  <source src="C:\Users\Joao\Downloads\audio.mp3" type="audio/mpeg">
+</audio>
+
+  <h2>Programação</h2>
+  <table>
+    <thead>
+      <tr><th>Horário</th><th>Artista</th><th>Palco</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>16h00</td><td>Wardruna</td><td>B</td></tr>
+      <tr><td>17h30</td><td>Spiritbox</td><td>A</td></tr>
+      <tr><td>19h00</td><td>Paramore</td><td>B</td></tr>
+      <tr class="destaque"><td>22h00</td><td>Sleep Token ✦</td><td>A</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Inscrição</h2>
+  <form onsubmit="enviar(event)">
+    <label>Nome</label>
+    <input type="text" id="nome" required>
+
+    <label>E-mail</label>
+    <input type="email" required>
+
+    <label>Telefone</label>
+    <input type="tel">
+
+    <label>Tipo de ingresso:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="ingresso" value="pista" required> Pista</label>
+      <label><input type="radio" name="ingresso" value="vip"> VIP</label>
+      <label><input type="radio" name="ingresso" value="camarote"> Camarote</label>
+    </div>
+
+    <label style="margin-top:14px">
+      <input type="checkbox"> Receber atualizações por e-mail
+    </label>
+
+    <button type="submit">Enviar inscrição</button>
+  </form>
+
+  <script>
+    function enviar(e) {
+      e.preventDefault();
+      alert('Inscrição enviada! Até dia 12 de Julho.');
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
